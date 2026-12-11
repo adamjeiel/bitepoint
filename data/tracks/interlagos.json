@@ -1,0 +1,14 @@
+{
+  "_comment": "Gerar 'reference' com tools/build_reference.py; preencher length_m e corners à mão.",
+  "key": "interlagos",
+  "name": "Interlagos",
+  "length_m": 0,
+  "corners": [
+    {
+      "id": 1,
+      "name": "Senna S",
+      "distance_m": 0
+    }
+  ],
+  "reference": []
+}

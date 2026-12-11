@@ -1,0 +1,14 @@
+{
+  "_comment": "Gerar 'reference' com tools/build_reference.py; preencher length_m e corners à mão.",
+  "key": "spa",
+  "name": "Spa-Francorchamps",
+  "length_m": 0,
+  "corners": [
+    {
+      "id": 1,
+      "name": "La Source",
+      "distance_m": 0
+    }
+  ],
+  "reference": []
+}

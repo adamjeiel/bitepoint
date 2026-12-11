@@ -1,0 +1,14 @@
+{
+  "_comment": "Gerar 'reference' com tools/build_reference.py; preencher length_m e corners à mão.",
+  "key": "monza",
+  "name": "Monza",
+  "length_m": 0,
+  "corners": [
+    {
+      "id": 1,
+      "name": "Prima Variante",
+      "distance_m": 0
+    }
+  ],
+  "reference": []
+}
