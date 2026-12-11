@@ -7,8 +7,8 @@ PAPEL: Conversões de unidade e formatação de tempo.
 CONTRATO: nomes, tipos e unidades estão em docs/CONTRACTS.md (não invente outros).
 
 PRECISA FAZER:
-  [ ] Converter km/h <-> m/s
-  [ ] Formatar segundos como 'M:SS.mmm' (ex: 1:58.432)
+  [X] Converter km/h <-> m/s
+  [X] Formatar segundos como 'M:SS.mmm' (ex: 1:58.432)
 
 ESTRUTURA SUGERIDA:
   def kmh_to_ms(v: float) -> float
@@ -24,10 +24,12 @@ def kmh_to_ms(v: float) -> float:
     v = v / 3.6
     return v
 
+
 def ms_to_kmh(v: float) -> float:
     """Converte metro por segundo para kmh"""
     v = v * 3.6
     return v
+
 
 def format_laptime(seconds: float) -> str:
     """Formata segundos brutos em MM:SS:MSMS"""
