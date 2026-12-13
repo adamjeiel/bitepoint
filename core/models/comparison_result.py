@@ -16,3 +16,16 @@ ESTRUTURA SUGERIDA:
 
 AO TERMINAR: rode `ruff check .`, `ruff format .` e `pytest`; depois solicite a revisão.
 """
+
+from dataclasses import dataclass
+
+import panda as pd
+
+
+@dataclass
+class ComparisonResult:
+    lap_number: int
+    delta_time_s: pd.Series  # delta de tempo acumulado em cada ponto
+    delta_speed_kmh: pd.Series  # diferença de velocidade em cada ponto
+    aligned_data: pd.DataFrame  # dados do usuário e referência alinhados
+    track_key: str  # qual pista foi usada

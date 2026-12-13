@@ -14,3 +14,14 @@ ESTRUTURA SUGERIDA:
 
 AO TERMINAR: rode `ruff check .`, `ruff format .` e `pytest`; depois solicite a revisão.
 """
+
+from dataclasses import dataclass
+
+import panda as pd
+
+
+@dataclass
+class Lap:
+    number: int
+    lap_time_s: float
+    data: pd.Dataframe

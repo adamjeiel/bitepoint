@@ -14,3 +14,17 @@ ESTRUTURA SUGERIDA:
 
 AO TERMINAR: rode `ruff check .`, `ruff format .` e `pytest`; depois solicite a revisão.
 """
+
+import logging
+
+
+def get_logger(name: str) -> logging.Logger:
+    """Cria e configura um logger com formato padrão para o terminal."""
+    logger = logging.getLogger(name)
+    if not logger.handlers:
+        handler = logging.StreamHandler()
+        formatter = logging.Formatter("%(name)s - %(levelname)s - %(message)s")
+        handler.setFormatter(formatter)
+        logger.addHandler(handler)
+        logger.setLevel(logging.INFO)
+    return logger

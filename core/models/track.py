@@ -17,3 +17,18 @@ DEPENDE DE:
 
 AO TERMINAR: rode `ruff check .`, `ruff format .` e `pytest`; depois solicite a revisão.
 """
+
+from dataclasses import dataclass
+
+import panda as pd
+
+from core.models.corner import Corner
+
+
+@dataclass
+class Track:
+    key: str
+    name: str
+    lenght_m: int
+    corners: list[Corner]
+    reference: pd.DataFrame

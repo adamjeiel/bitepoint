@@ -28,6 +28,7 @@ def has_extension(path: str, ext: str) -> bool:
     file = Path(path)
     return file.suffix == ext
 
+
 def read_json(path: str) -> dict:
     with open(path, encoding="utf-8") as file:
         data = json.load(file)

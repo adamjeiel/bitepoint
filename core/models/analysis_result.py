@@ -19,3 +19,16 @@ DEPENDE DE:
 
 AO TERMINAR: rode `ruff check .`, `ruff format .` e `pytest`; depois solicite a revisão.
 """
+
+from dataclasses import dataclass
+
+from core.models.comparison_result import ComparisonResult
+from core.models.track import Track
+
+
+@dataclass
+class AnalysisResult:
+    """Pacote final que a GUI recebe: a pista e a comparação da volta."""
+
+    track: Track
+    comparison: ComparisonResult
