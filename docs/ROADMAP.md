@@ -7,19 +7,19 @@ Antes de começar, leia `docs/CONTRACTS.md` (é a fonte da verdade dos nomes e f
 
 ## Fase 1 - Utilitários base
 
-- [ ] `utils/units.py` - Conversões de unidade e formatação de tempo.
-- [ ] `utils/math_utils.py` - Funções matemáticas simples reutilizáveis.
-- [ ] `utils/file_utils.py` - Leitura/escrita de arquivos em geral.
-- [ ] `utils/logger.py` - Configura o logger do projeto (mensagens no terminal).
+- [X] `utils/units.py` - Conversões de unidade e formatação de tempo.
+- [X] `utils/math_utils.py` - Funções matemáticas simples reutilizáveis.
+- [X] `utils/file_utils.py` - Leitura/escrita de arquivos em geral.
+- [X] `utils/logger.py` - Configura o logger do projeto (mensagens no terminal).
 
 ## Fase 2 - Modelos de dados
 
-- [ ] `core/constants.py` - Constantes globais (nada de 'números mágicos' espalhados pelo código).
-- [ ] `core/models/corner.py` - Dataclass que representa UMA curva da pista.
-- [ ] `core/models/track.py` - Dataclass que representa uma PISTA (nome, comprimento, curvas, volta ideal).
-- [ ] `core/models/lap.py` - Dataclass que representa UMA volta do usuário.
-- [ ] `core/models/analysis_result.py` - Dataclass com o resultado FINAL de uma análise (é o que a GUI exibe).
-- [ ] `core/models/comparison_result.py` - Dataclass com o resultado da comparação volta x referência (saída do comparator).
+- [X] `core/constants.py` - Constantes globais (nada de 'números mágicos' espalhados pelo código).
+- [X] `core/models/corner.py` - Dataclass que representa UMA curva da pista.
+- [X] `core/models/track.py` - Dataclass que representa uma PISTA (nome, comprimento, curvas, volta ideal).
+- [X] `core/models/lap.py` - Dataclass que representa UMA volta do usuário.
+- [X] `core/models/analysis_result.py` - Dataclass com o resultado FINAL de uma análise (é o que a GUI exibe).
+- [X] `core/models/comparison_result.py` - Dataclass com o resultado da comparação volta x referência (saída do comparator).
 
 ## Fase 3 - Parser (ler e limpar o CSV)
 

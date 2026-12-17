@@ -7,9 +7,9 @@ PAPEL: Dataclass com o resultado FINAL de uma análise (é o que a GUI exibe).
 CONTRATO: nomes, tipos e unidades estão em docs/CONTRACTS.md (não invente outros).
 
 PRECISA FAZER:
-  [ ] Campos: comparison, lap_time_s, ref_lap_time_s, sector_times_s, ref_sector_times_s,
-  [ ] corner_min_speeds_kmh, ref_corner_min_speeds_kmh, braking_points_m, line_efficiency
-  [ ] (tipos exatos em docs/CONTRACTS.md)
+  [X] Campos: comparison, lap_time_s, ref_lap_time_s, sector_times_s, ref_sector_times_s,
+  [X] corner_min_speeds_kmh, ref_corner_min_speeds_kmh, braking_points_m, line_efficiency
+  [X] (tipos exatos em docs/CONTRACTS.md)
 
 ESTRUTURA SUGERIDA:
   @dataclass class AnalysisResult
@@ -23,12 +23,16 @@ AO TERMINAR: rode `ruff check .`, `ruff format .` e `pytest`; depois solicite a 
 from dataclasses import dataclass
 
 from core.models.comparison_result import ComparisonResult
-from core.models.track import Track
 
 
 @dataclass
 class AnalysisResult:
-    """Pacote final que a GUI recebe: a pista e a comparação da volta."""
-
-    track: Track
     comparison: ComparisonResult
+    lap_time_s: float
+    ref_lap_time_s: float
+    sector_times_s: list[float]
+    ref_sector_times_s: list[float]
+    corner_min_speeds_kmh: dict[int, float]  # chave = Corner.id
+    ref_corner_min_speeds_kmh: dict[int, float]
+    braking_points_m: list[float]
+    line_efficiency: float

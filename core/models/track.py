@@ -7,7 +7,7 @@ PAPEL: Dataclass que representa uma PISTA (nome, comprimento, curvas, volta idea
 CONTRATO: nomes, tipos e unidades estão em docs/CONTRACTS.md (não invente outros).
 
 PRECISA FAZER:
-  [ ] Campos: key, name, length_m, corners (list[Corner]), reference (DataFrame)
+  [X] Campos: key, name, length_m, corners (list[Corner]), reference (DataFrame)
 
 ESTRUTURA SUGERIDA:
   @dataclass class Track
@@ -29,6 +29,6 @@ from core.models.corner import Corner
 class Track:
     key: str
     name: str
-    lenght_m: int
+    length_m: int
     corners: list[Corner]
     reference: pd.DataFrame

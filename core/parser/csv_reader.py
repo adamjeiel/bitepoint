@@ -19,3 +19,21 @@ DEPENDE DE:
 
 AO TERMINAR: rode `ruff check .`, `ruff format .` e `pytest`; depois solicite a revisão.
 """
+
+import pandas as pd
+
+from utils.file_utils import has_extension
+
+
+def read_csv(path: str) -> pd.DataFrame:
+    """Lê um CSV de telemetria e devolve o DataFrame bruto."""
+    if not has_extension(path, ".csv"):
+        raise ValueError(f"O arquivo {path} precisa ter a extensão .csv")
+    try:
+        return pd.read_csv(path)
+    except FileNotFoundError as error:
+        raise FileNotFoundError(f"Arquivo {path} não encontrado") from error
+    except pd.errors.EmptyDataError as error:
+        raise ValueError(f"Arquivo {path} está vazio") from error
+    except pd.errors.ParserError as error:
+        raise ValueError(f"Arquivo {path} está mal formatado") from error

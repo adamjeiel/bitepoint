@@ -7,9 +7,9 @@ PAPEL: Dataclass com o resultado da comparação volta x referência (saída do 
 CONTRATO: nomes, tipos e unidades estão em docs/CONTRACTS.md (não invente outros).
 
 PRECISA FAZER:
-  [ ] Campos: distance_m, user_speed_kmh, ref_speed_kmh, delta_speed_kmh, delta_time_s, pos_x,
+  [X] Campos: distance_m, user_speed_kmh, ref_speed_kmh, delta_speed_kmh, delta_time_s, pos_x,
       pos_z
-  [ ] Todos np.ndarray do MESMO tamanho (um valor por ponto da grade de distância)
+  [X] Todos np.ndarray do MESMO tamanho (um valor por ponto da grade de distância)
 
 ESTRUTURA SUGERIDA:
   @dataclass class ComparisonResult
@@ -19,13 +19,15 @@ AO TERMINAR: rode `ruff check .`, `ruff format .` e `pytest`; depois solicite a 
 
 from dataclasses import dataclass
 
-import panda as pd
+import numpy as np
 
 
 @dataclass
-class ComparisonResult:
-    lap_number: int
-    delta_time_s: pd.Series  # delta de tempo acumulado em cada ponto
-    delta_speed_kmh: pd.Series  # diferença de velocidade em cada ponto
-    aligned_data: pd.DataFrame  # dados do usuário e referência alinhados
-    track_key: str  # qual pista foi usada
+class ComparisonResult:  # todos np.ndarray do mesmo tamanho
+    distance_m: np.ndarray
+    user_speed_kmh: np.ndarray
+    ref_speed_kmh: np.ndarray
+    delta_speed_kmh: np.ndarray  # usuário - referência
+    delta_time_s: np.ndarray  # acumulado, usuário - referência
+    pos_x: np.ndarray  # traçado da REFERÊNCIA
+    pos_z: np.ndarray
