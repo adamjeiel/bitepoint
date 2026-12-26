@@ -16,3 +16,23 @@ ESTRUTURA SUGERIDA:
 
 AO TERMINAR: rode `ruff check .`, `ruff format .` e `pytest`; depois solicite a revisão.
 """
+
+import pandas as pd
+
+COLUMN_ALIASES = {
+    "t": "timestamp",
+    "s": "distance_m",
+    "x": "pos_x",
+    "z": "pos_z",
+    "speedkmh": "speed_kmh",
+}
+
+
+def _clean_name(name: str) -> str:
+    return name.lower().strip()
+
+
+def map_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Limpa os nomes das colunas e troca os apelidos pelos nomes oficiais."""
+    df = df.rename(columns=_clean_name)
+    return df.rename(columns=COLUMN_ALIASES)
